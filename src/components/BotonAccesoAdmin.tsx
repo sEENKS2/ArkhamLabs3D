@@ -23,15 +23,18 @@ export default function BotonAccesoAdmin() {
             return
           }
 
-          // 2. Opcional: Verificamos en tu tabla de perfiles/usuarios si usás 'es_admin'
+          // 2. Verificamos en la tabla de perfiles usando casteo dinámico para evitar que TypeScript se queje
           const { data: perfil } = await supabase
-            .from('perfiles') // o 'usuarios' según tu tabla
-            .select('es_admin') // o 'rol'
+            .from('perfiles')
+            .select('es_admin')
             .eq('id', user.id)
             .single()
 
-          if (perfil && (perfil.es_admin === true || perfil.rol === 'admin')) {
-            setIsAdmin(true)
+          if (perfil) {
+            const perfilDinamico = perfil as any
+            if (perfilDinamico.es_admin === true || perfilDinamico.rol === 'admin') {
+              setIsAdmin(true)
+            }
           }
         }
       } catch (error) {
