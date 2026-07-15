@@ -16,7 +16,7 @@ export default function PresupuestarCotizacionPage({ params }: { params: Promise
   const [loading, setLoading] = useState(false)
   const [loadingData, setLoadingData] = useState(true)
 
-  useEffect(() => {
+useEffect(() => {
     async function loadCotizacion() {
       const { data, error } = await supabase
         .from('cotizaciones')
@@ -26,6 +26,7 @@ export default function PresupuestarCotizacionPage({ params }: { params: Promise
           notas_cliente,
           file_url,
           estado,
+          precio_presupuestado,
           materiales(nombre, precio_por_gramo),
           colores(nombre)
         `)
@@ -36,8 +37,9 @@ export default function PresupuestarCotizacionPage({ params }: { params: Promise
         console.error('Error al cargar cotización:', error)
       } else {
         setCotizacion(data)
-        if (data.precio_presupuestado) {
-          setPrecio(data.precio_presupuestado.toString())
+        // Agregamos un chequeo seguro usando "as any" para conformar al compilador
+        if (data && (data as any).precio_presupuestado) {
+          setPrecio((data as any).precio_presupuestado.toString())
         }
       }
       setLoadingData(false)
