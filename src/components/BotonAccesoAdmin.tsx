@@ -23,7 +23,7 @@ export default function BotonAccesoAdmin() {
             return
           }
 
-          // 2. Verificamos en la tabla de perfiles usando casteo dinámico para evitar que TypeScript se queje
+          // 2. Verificamos en la tabla de perfiles usando casteo dinámico (as any) para evitar errores de TypeScript
           const { data: perfil } = await supabase
             .from('perfiles')
             .select('es_admin')
